@@ -5,6 +5,7 @@ import ProductDetail from './pages/ProductDetail';
 import type { CartItem } from './types/types';
 import { useState } from 'react';
 import { products } from './data/products';
+import NotFound from './pages/NotFound';
 
 const CART_KEY = 'mini-shop-cart';
 
@@ -54,7 +55,7 @@ export default function App() {
                     <Route path="/cart" element={<Cart items={cartItems} />} />
                     <Route path="/products/:productId" element={<ProductDetail />} />
 
-                    <Route path="*" element={<h1>Not Found</h1>} />
+                    <Route path="*" element={<NotFound />} />
                 </Routes>
             </main>
         </div>
