@@ -1,9 +1,5 @@
 function ProductDetail() {
-  return (
-    <div>
-      Prodct Deatails
-    </div>
-  )
+    return <div>Product Details</div>;
 }
 
-export default ProductDetail
+export default ProductDetail;

@@ -1,4 +1,4 @@
-import { Link, NavLink, Routes,Route } from 'react-router';
+import { Link, NavLink, Routes, Route } from 'react-router';
 import Shop from './pages/Shop';
 import Cart from './pages/Cart';
 import ProductDetail from './pages/ProductDetail';
@@ -9,21 +9,21 @@ import { products } from './data/products';
 const CART_KEY = 'mini-shop-cart';
 
 function loadCard(): CartItem[] {
-    try{
+    try {
         const data = localStorage.getItem(CART_KEY);
         return data ? JSON.parse(data) : [];
-    }catch(e){
+    } catch (e) {
         console.error('Failed to load cart from localStorage', e);
         return [];
     }
 }
 
 export default function App() {
-    const [cartItems,setCartItems] = useState<CartItem[]>(loadCard);
+    const [cartItems, setCartItems] = useState<CartItem[]>(loadCard);
 
     return (
         <div className="min-h-screen">
-            <header className="border-b">
+            <header className="bg-blue-200 shadow-sm">
                 <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
                     <Link to="/" className="text-lg font-bold">
                         Mini Shop
@@ -40,10 +40,10 @@ export default function App() {
                         <NavLink
                             to="/cart"
                             className={({ isActive }) =>
-                                isActive ? 'font-semibold underline' : 'hover:underline'
+                                `bg-blue-500 text-white px-4 py-2 rounded-full ${isActive ? 'font-semibold underline' : 'hover:underline'}`
                             }
                         >
-                            Cart (cartItems.length)
+                            Cart ({cartItems.length})
                         </NavLink>
                     </nav>
                 </div>
@@ -52,7 +52,7 @@ export default function App() {
                 <Routes>
                     <Route path="/" element={<Shop items={products} />} />
                     <Route path="/cart" element={<Cart items={cartItems} />} />
-                    <Route path="/products/:productId" element={<ProductDetail/>} />
+                    <Route path="/products/:productId" element={<ProductDetail />} />
 
                     <Route path="*" element={<h1>Not Found</h1>} />
                 </Routes>

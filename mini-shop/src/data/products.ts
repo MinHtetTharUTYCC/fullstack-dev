@@ -36,7 +36,7 @@ export const products: Product[] = [
     {
         id: '5',
         name: 'Desk Plant',
-        emoji: '🪴',
+        emoji: '🌱',
         category: 'Home',
         price: 19,
         description: 'Low-light friendly succulent.',
