@@ -12,14 +12,6 @@ function SiteHeader({ itemsCount }: { itemsCount: number }) {
                 </Link>
                 <nav className="flex items-center gap-4 text-sm">
                     <NavLink
-                        to="/"
-                        className={({ isActive }) =>
-                            isActive ? 'font-semibold underline' : 'hover:underline'
-                        }
-                    >
-                        Shop
-                    </NavLink>
-                    <NavLink
                         to="/cart"
                         className={({ isActive }) =>
                             `flex items-center gap-2 bg-blue-500 text-white px-4 py-2 rounded-full ${isActive ? 'font-semibold underline' : 'hover:underline'}`
