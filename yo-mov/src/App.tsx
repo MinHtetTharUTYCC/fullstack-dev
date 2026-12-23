@@ -23,9 +23,10 @@ function NotFoundPage() {
 }
 
 export default function App() {
+    const navigate = useNavigate();
     return (
         <div className="min-h-screen bg-zinc-950 text-zinc-100">
-            <SiteHeader />
+            <SiteHeader onHome={() => navigate('/')} />
 
             <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
                 <Routes>

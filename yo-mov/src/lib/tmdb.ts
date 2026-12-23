@@ -11,9 +11,7 @@ export async function tmdbFetch<T>(
     const token = import.meta.env.VITE_TMDB_READ_TOKEN;
 
     if (!token) {
-        throw new Error(
-            'TMDB token missing. Add VITE_TMDB_READ_TOKEN to your local .env file.',
-        );
+        throw new Error('TMDB token missing. Add VITE_TMDB_READ_TOKEN to your local .env file.');
     }
 
     const url = new URL(`${TMDB_API}${path}`);
@@ -60,9 +58,7 @@ export function posterUrl(
     }
 
     const { images } = configuration;
-    const size = images.poster_sizes.includes('w500')
-        ? 'w500'
-        : images.poster_sizes.at(-1);
+    const size = images.poster_sizes.includes('w500') ? 'w500' : images.poster_sizes.at(-1);
 
     if (!size) {
         return null;
