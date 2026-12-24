@@ -41,8 +41,11 @@ function setOptionalParam(
     searchParams: URLSearchParams,
     name: string,
     value: string,
+    // for values that have a default (like sortBy),
+    // we don't want to include them in the URL if they are the default value
     defaultValue = '',
 ) {
+    // if the value is empty or the default value, remove it from the URL (so we don't have/show unnecessary query params in the URL)
     if (value && value !== defaultValue) {
         searchParams.set(name, value);
     } else {
@@ -139,8 +142,10 @@ export default function DirectoryPage() {
         const nextParams = new URLSearchParams(searchParams);
         setOptionalParam(nextParams, 'q', trimmedQuery);
         nextParams.delete('page');
+
         setLoading(true);
         setErrorMessage('');
+
         setSearchParams(nextParams);
     };
 
@@ -152,11 +157,14 @@ export default function DirectoryPage() {
                     ? 'sort' : 'year';
 
 
+        // only sortBy has a default value, others are empty string
         const defaultValue = name === 'sortBy' ? defaultFilters.sortBy : '';
         setOptionalParam(nextParams, paramName, value, defaultValue);
         nextParams.delete('page');
+
         setLoading(true);
         setErrorMessage('');
+
         setSearchParams(nextParams);
     };
 
@@ -168,14 +176,17 @@ export default function DirectoryPage() {
 
     const handlePageChange = (nextPage: number) => {
         if (nextPage < 1 || nextPage > totalPages) return;
+
         const nextParams = new URLSearchParams(searchParams);
         if (nextPage === 1) {
             nextParams.delete('page');
         } else {
             nextParams.set('page', String(nextPage));
         }
+
         setLoading(true);
         setErrorMessage('');
+
         setSearchParams(nextParams);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
