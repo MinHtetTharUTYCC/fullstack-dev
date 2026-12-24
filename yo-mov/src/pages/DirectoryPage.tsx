@@ -1,57 +1,17 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
-import FilterSidebar, { type MovieFilters } from '../components/FilterSidebar';
+import FilterSidebar from '../components/FilterSidebar';
 import MovieCard from '../components/MovieCard';
+import {
+    defaultFilters,
+    filtersFromUrl,
+    pageFromUrl,
+    setOptionalParam,
+} from '../lib/directoryFilters';
 import { posterUrl, tmdbFetch } from '../lib/tmdb';
 import type { GenreResponse, ImageConfiguration, TmdbMovie, TmdbMoviePage } from '../types/tmdb';
 
-const defaultFilters: MovieFilters = {
-    query: '',
-    genreId: '',
-    year: '',
-    sortBy: 'popularity.desc',
-};
-
 const MAX_TMDB_PAGE = 500;
-
-const validSorts = new Set([
-    'popularity.desc',
-    'vote_average.desc',
-    'primary_release_date.desc',
-    'title.asc',
-]);
-
-function filtersFromUrl(searchParams: URLSearchParams): MovieFilters {
-    const sortBy = searchParams.get('sort') ?? '';
-
-    return {
-        query: searchParams.get('q') ?? '',  //?q=
-        genreId: searchParams.get('genre') ?? '', //?genre=
-        year: searchParams.get('year') ?? '', //?year=
-        sortBy: validSorts.has(sortBy) ? sortBy : defaultFilters.sortBy, //?sort=
-    };
-}
-
-function pageFromUrl(searchParams: URLSearchParams): number {
-    const page = Number(searchParams.get('page'));
-    return Number.isInteger(page) && page > 0 ? page : 1;
-}
-
-function setOptionalParam(
-    searchParams: URLSearchParams,
-    name: string,
-    value: string,
-    // for values that have a default (like sortBy),
-    // we don't want to include them in the URL if they are the default value
-    defaultValue = '',
-) {
-    // if the value is empty or the default value, remove it from the URL (so we don't have/show unnecessary query params in the URL)
-    if (value && value !== defaultValue) {
-        searchParams.set(name, value);
-    } else {
-        searchParams.delete(name);
-    }
-}
 
 export default function DirectoryPage() {
     'use no memo';

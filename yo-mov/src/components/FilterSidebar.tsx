@@ -1,14 +1,10 @@
 import type { ChangeEvent } from 'react';
+import type { MovieFilters } from '../lib/directoryFilters';
 import type { Genre } from '../types/tmdb';
 import Pagination from './Pagination';
 import SearchForm from './SearchForm';
 
-export type MovieFilters = {
-    query: string;
-    genreId: string;
-    year: string;
-    sortBy: string;
-};
+export type { MovieFilters } from '../lib/directoryFilters';
 
 type Props = {
     filters: MovieFilters;
