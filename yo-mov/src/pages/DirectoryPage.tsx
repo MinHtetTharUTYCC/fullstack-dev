@@ -54,6 +54,10 @@ function setOptionalParam(
 }
 
 export default function DirectoryPage() {
+    'use no memo';
+
+    console.log("I GOT RENDERED");
+
     const navigate = useNavigate();
     const location = useLocation();
     const [searchParams, setSearchParams] = useSearchParams();
@@ -66,7 +70,7 @@ export default function DirectoryPage() {
     const [loading, setLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState('');
 
-    const filters = useMemo(() => filtersFromUrl(searchParams), [searchParams]);
+    const filters = filtersFromUrl(searchParams);
     const page = pageFromUrl(searchParams);
 
     useEffect(() => {
@@ -93,6 +97,7 @@ export default function DirectoryPage() {
 
     useEffect(() => {
         let cancelled = false;
+        console.count('[Discovery] movie API request');
 
         const query = filters.query.trim();
         const request = query
