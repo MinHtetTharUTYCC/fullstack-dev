@@ -1,6 +1,8 @@
 import { Route, Routes, useNavigate } from 'react-router';
 import DirectoryPage from './pages/DirectoryPage';
 import MovieDetailsPage from './pages/MovieDetailsPage';
+import WithoutUseMemoPage from './pages/WithoutUseMemoPage';
+import WithUseMemoPage from './pages/WithUseMemoPage';
 import SiteHeader from './components/SiteHeader';
 
 function NotFoundPage() {
@@ -32,6 +34,8 @@ export default function App() {
                 <Routes>
                     <Route path="/" element={<DirectoryPage />} />
                     <Route path="/movies/:movieId" element={<MovieDetailsPage />} />
+                    <Route path="/usememo/without" element={<WithoutUseMemoPage />} />
+                    <Route path="/usememo/with" element={<WithUseMemoPage />} />
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </main>
