@@ -10,11 +10,11 @@ type Props = {
     filters: MovieFilters;
     genres: Genre[];
     loading: boolean;
+    page: number;
+    totalPages: number;
     onFilterChange: (name: 'genreId' | 'year' | 'sortBy', value: string) => void;
     onSearchSubmit: (query: string) => void;
     onReset: () => void;
-    page: number;
-    totalPages: number;
     onPageChange: (page: number) => void;
 };
 
@@ -29,11 +29,11 @@ export default function FilterSidebar({
     filters,
     genres,
     loading,
+    page,
+    totalPages,
     onFilterChange,
     onSearchSubmit,
     onReset,
-    page,
-    totalPages,
     onPageChange,
 }: Props) {
     const update = (event: ChangeEvent<HTMLSelectElement | HTMLInputElement>) => {
@@ -83,7 +83,7 @@ export default function FilterSidebar({
                         min="1878"
                         max="2100"
                         value={filters.year}
-                        onChange={update}
+                        onChange={(event) => { update(event) }}
                         placeholder="Any year"
                         className="w-full rounded-xl border border-white/10 bg-zinc-900 px-3 py-2.5 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-lime-300 focus:ring-2 focus:ring-lime-300/20"
                     />

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import FilterSidebar from '../components/FilterSidebar';
 import MovieCard from '../components/MovieCard';
@@ -14,10 +14,6 @@ import type { GenreResponse, ImageConfiguration, TmdbMovie, TmdbMoviePage } from
 const MAX_TMDB_PAGE = 500;
 
 export default function DirectoryPage() {
-    'use no memo';
-
-    console.log("I GOT RENDERED");
-
     const navigate = useNavigate();
     const location = useLocation();
     const [searchParams, setSearchParams] = useSearchParams();
@@ -30,7 +26,7 @@ export default function DirectoryPage() {
     const [loading, setLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState('');
 
-    const filters = filtersFromUrl(searchParams);
+    const filters = useMemo(() => filtersFromUrl(searchParams), [searchParams]);
     const page = pageFromUrl(searchParams);
 
     useEffect(() => {
@@ -100,6 +96,7 @@ export default function DirectoryPage() {
         };
     }, [filters, page]);
 
+
     const handleSearchSubmit = (query: string) => {
         const trimmedQuery = query.trim();
         if (!trimmedQuery) return;
@@ -160,6 +157,7 @@ export default function DirectoryPage() {
         navigate(`/movies/${movieId}`, {
             state: { from: `${location.pathname}${location.search}` },
         });
+
     };
 
     return (

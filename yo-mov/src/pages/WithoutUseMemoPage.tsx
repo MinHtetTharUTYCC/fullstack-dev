@@ -5,6 +5,7 @@ const discoveryItems = ['Notebook', 'Backpack', 'Desk lamp', 'Water bottle', 'He
 
 export default function WithoutUseMemoPage() {
     console.count('[Without useMemo] render');
+
     const [query, setQuery] = useState('');
     const [, setRenderVersion] = useState(0);
     const renderCount = useRef(0);

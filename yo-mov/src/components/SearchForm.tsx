@@ -12,9 +12,11 @@ export default function SearchForm({ initialQuery, loading, onSearchSubmit }: Se
 
     const submitSearch = (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
-        const query = searchQuery.trim();
-        if (!query) return;
-        onSearchSubmit(query);
+
+
+        const newQuery = searchQuery.trim();
+        if (!newQuery) return; // if (newQuery === '') return;
+        onSearchSubmit(newQuery);
     };
 
     return (
@@ -34,6 +36,7 @@ export default function SearchForm({ initialQuery, loading, onSearchSubmit }: Se
             <button
                 type="submit"
                 disabled={loading || !searchQuery.trim()}
+                // disabled={loading || searchQuery === ''}
                 className={`mt-3 w-full rounded-xl bg-lime-300 px-4 py-3 text-sm font-bold text-zinc-950 transition hover:bg-lime-200 disabled:opacity-60 ${loading ? 'cursor-wait' : 'disabled:cursor-not-allowed'}`}
             >
                 {loading ? 'Loading...' : 'Search'}

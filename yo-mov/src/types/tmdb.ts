@@ -31,6 +31,7 @@ export type ImageConfiguration = {
         base_url: string;
         secure_base_url: string;
         poster_sizes: string[];
+        backdrop_sizes: string[];
     };
 };
 

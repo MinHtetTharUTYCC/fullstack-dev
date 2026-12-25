@@ -24,7 +24,7 @@ export default function MovieCard({ movie, poster, onSelect }: Props) {
             tabIndex={0}
             aria-label={`View details for ${movie.title}`}
             onClick={() => onSelect(movie.id)}
-            onKeyDown={handleKeyDown}
+            onKeyDown={(event) => handleKeyDown(event)}
             className="group cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-white/4 transition hover:-translate-y-1 hover:border-lime-300/50 hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300"
         >
             <div className="relative aspect-2/3 overflow-hidden bg-zinc-900">

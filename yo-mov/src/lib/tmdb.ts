@@ -66,3 +66,21 @@ export function posterUrl(
 
     return `${images.secure_base_url || images.base_url}${size}${posterPath}`;
 }
+
+export function backdropUrl(
+    configuration: ImageConfiguration | null,
+    backdropPath: string | null,
+): string | null {
+    if (!configuration || !backdropPath) {
+        return null;
+    }
+
+    const { images } = configuration;
+    const size = images.backdrop_sizes.includes('w1280') ? 'w1280' : images.backdrop_sizes.at(-1);
+
+    if (!size) {
+        return null;
+    }
+
+    return `${images.secure_base_url || images.base_url}${size}${backdropPath}`;
+}
