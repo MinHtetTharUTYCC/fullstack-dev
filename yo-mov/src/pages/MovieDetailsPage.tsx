@@ -7,12 +7,15 @@ import MovieDetail from '../components/MovieDetail';
 export default function MovieDetailPage() {
     const navigate = useNavigate();
     const location = useLocation();
-    const { movieId } = useParams<{ movieId: string }>();
+    const { movieId } = useParams(); //movieId is a string | undefined here
+
     const parsedMovieId = Number(movieId);
     const isValidMovieId = Number.isInteger(parsedMovieId) && parsedMovieId > 0;
+
     const [movie, setMovie] = useState<MovieDetails | null>(null);
     const [imageConfiguration, setImageConfiguration] =
         useState<ImageConfiguration | null>(null);
+
     const [loading, setLoading] = useState(isValidMovieId);
     const [errorMessage, setErrorMessage] = useState('');
 
