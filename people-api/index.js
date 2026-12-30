@@ -5,7 +5,8 @@ const app = express();
 const people = [];
 let nextId = 1;
 
-// Parse JSON request bodies before running/reaching the routes.
+// Parse JSON request bodies before running/reaching their own route handlers__(req,res)=>{...}
+// without this middleware, req.body will be undefined for POST and PATCH requests with JSON bodies.
 app.use(express.json());
 
 // This runs for routes containing :id, before their route handlers.
