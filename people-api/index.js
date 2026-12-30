@@ -3,7 +3,7 @@ const { validateCreatePerson, validateUpdatePerson } = require('./validation');
 
 const app = express();
 const people = [];
-let nextId = 4;
+let nextId = 1;
 
 // Parse JSON request bodies before running/reaching the routes.
 app.use(express.json());
